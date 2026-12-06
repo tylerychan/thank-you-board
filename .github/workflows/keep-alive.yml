@@ -19,3 +19,13 @@ jobs:
           curl -sf "https://zlmwwhuxuxxjggxddknw.supabase.co/rest/v1/staff_cards?select=id&limit=1" \
             -H "apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpsbXd3aHV4dXh4amdneGRka253Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQzODUzMDAsImV4cCI6MjA4OTk2MTMwMH0.zyBHo6beHMBZvOGLHvodTxguFE150oN2amzqtHGekQo" \
             -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpsbXd3aHV4dXh4amdneGRka253Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQzODUzMDAsImV4cCI6MjA4OTk2MTMwMH0.zyBHo6beHMBZvOGLHvodTxguFE150oN2amzqtHGekQo"
+      - name: Keep workflow active
+        uses: actions/checkout@v4
+      - name: Update keepalive timestamp
+        run: |
+          date -u > .keepalive
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add .keepalive
+          git diff --staged --quiet || git commit -m "chore: keepalive $(date -u +%Y-%m-%d)"
+          git push
