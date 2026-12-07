@@ -20,7 +20,7 @@ jobs:
             -H "apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpsbXd3aHV4dXh4amdneGRka253Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQzODUzMDAsImV4cCI6MjA4OTk2MTMwMH0.zyBHo6beHMBZvOGLHvodTxguFE150oN2amzqtHGekQo" \
             -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpsbXd3aHV4dXh4amdneGRka253Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQzODUzMDAsImV4cCI6MjA4OTk2MTMwMH0.zyBHo6beHMBZvOGLHvodTxguFE150oN2amzqtHGekQo"
       - name: Keep workflow active
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Update keepalive timestamp
         run: |
           date -u > .keepalive
