@@ -13,15 +13,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Ping faculty_cards
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
         run: |
-          curl -sf "https://zlmwwhuxuxxjggxddknw.supabase.co/rest/v1/faculty_cards?select=id&limit=1" \
-            -H "apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpsbXd3aHV4dXh4amdneGRka253Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQzODUzMDAsImV4cCI6MjA4OTk2MTMwMH0.zyBHo6beHMBZvOGLHvodTxguFE150oN2amzqtHGekQo" \
-            -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpsbXd3aHV4dXh4amdneGRka253Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQzODUzMDAsImV4cCI6MjA4OTk2MTMwMH0.zyBHo6beHMBZvOGLHvodTxguFE150oN2amzqtHGekQo"
+          curl -sf "${SUPABASE_URL}/rest/v1/faculty_cards?select=id&limit=1" \
+            -H "apikey: ${SUPABASE_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_KEY}"
       - name: Ping staff_cards
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
         run: |
-          curl -sf "https://zlmwwhuxuxxjggxddknw.supabase.co/rest/v1/staff_cards?select=id&limit=1" \
-            -H "apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpsbXd3aHV4dXh4amdneGRka253Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQzODUzMDAsImV4cCI6MjA4OTk2MTMwMH0.zyBHo6beHMBZvOGLHvodTxguFE150oN2amzqtHGekQo" \
-            -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpsbXd3aHV4dXh4amdneGRka253Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQzODUzMDAsImV4cCI6MjA4OTk2MTMwMH0.zyBHo6beHMBZvOGLHvodTxguFE150oN2amzqtHGekQo"
+          curl -sf "${SUPABASE_URL}/rest/v1/staff_cards?select=id&limit=1" \
+            -H "apikey: ${SUPABASE_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_KEY}"
       - name: Keep repo active
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
